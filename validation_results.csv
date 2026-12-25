@@ -1,0 +1,9 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (baseline),Accept all 24 records; 0 missing intervals and 0 out-of-range values,"ACCEPT: 24 records (ALERT=13, NORMAL=11, gaps=0, OOR=0)",PASS,Wrote sensor_logic_output.csv (24 rows); all values inside assumed 0..100 operating range.
+T02,Empty CSV input,Reject empty header-only CSV with explicit ValueError,REJECT: input contains no records,PASS,Header-only synthetic CSV raised ValueError; no default rows created.
+T03,Unsupported sensor enum,Reject unsupported sensor name 'humidity',REJECT: row 2: unsupported sensor 'humidity',PASS,Synthetic row SYNTH-INVALID-01 rejected at sensor enumeration check.
+T04,Missing sample value,Reject blank value field instead of silently imputing,REJECT: row 2: missing required field(s): value,PASS,Synthetic row SYNTH-MISS-VAL-01 flagged missing required field 'value'.
+T05,Missing timestamp interval,Detect 1 missing hourly sample between 08:00Z and 10:00Z,DETECTED: 1 missing sample(s) between 2026-01-01T08:00:00Z and 2026-01-01T10:00:00Z,PASS,Gap detector identified dropped 2026-01-01T09:00:00Z slot (1h cadence).
+T06,Out-of-range high value,Reject voltage reading 150 V above assumed upper limit 100 V,REJECT: row 2: out-of-range value 150 for voltage (allowed 0..100 V),PASS,Synthetic row SYNTH-OOR-HI-01 rejected at OPERATING_RANGES check.
+T07,Out-of-range low value,Reject temperature reading -15 °C below assumed lower limit 0 °C,REJECT: row 2: out-of-range value -15 for temperature (allowed 0..100 °C),PASS,Synthetic row SYNTH-OOR-LO-01 rejected at OPERATING_RANGES check.
+T08,Non-finite value (NaN),Reject NaN reading with explicit finite-number error,"REJECT: row 2: value must be finite, got 'NaN'",PASS,Synthetic row SYNTH-NAN-01 rejected by math.isfinite() check.

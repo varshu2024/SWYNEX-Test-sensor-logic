@@ -1,0 +1,13 @@
+=== SWYNEX Task 03: Test Sensor Logic ===
+T01 [PASS] (Normal) Normal input (baseline) -> ACCEPT: 24 records (ALERT=13, NORMAL=11, gaps=0, OOR=0)
+T02 [PASS] (Missing sample) Empty CSV input -> REJECT: input contains no records
+T03 [PASS] (Constraint) Unsupported sensor enum -> REJECT: row 2: unsupported sensor 'humidity'
+T04 [PASS] (Missing sample) Missing sample value -> REJECT: row 2: missing required field(s): value
+T05 [PASS] (Missing sample) Missing timestamp interval -> DETECTED: 1 missing sample(s) between 2026-01-01T08:00:00Z and 2026-01-01T10:00:00Z
+T06 [PASS] (Out-of-range) Out-of-range high value -> REJECT: row 2: out-of-range value 150 for voltage (allowed 0..100 V)
+T07 [PASS] (Out-of-range) Out-of-range low value -> REJECT: row 2: out-of-range value -15 for temperature (allowed 0..100 °C)
+T08 [PASS] (Out-of-range) Non-finite value (NaN) -> REJECT: row 2: value must be finite, got 'NaN'
+
+Summary: 8/8 tests PASSED
+Baseline output: sensor_logic_output.csv
+Validation evidence: validation_results.csv
